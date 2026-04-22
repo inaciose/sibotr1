@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<launch>
+
+  <arg name="model" default="robot01"/>
+  <arg name="botcolor" default="White"/>
+  <arg name="botname" default="bot1"/>
+
+  <arg name="model_file" default="$(find sibotdiff_description)/urdf/$(arg model).urdf.xacro"/>
+
+  <arg name="gui" default="true" />
+  <arg name="rvizconfig" default="$(find sibotdiff_description)/urdf.rviz" />
+
+  <param name="robot_description" command="$(find xacro)/xacro --inorder $(arg model_file) botname:=$(arg botname) botcolor:=$(arg botcolor)" />
+
+  <param name="tf_prefix" value="/$(arg botname)" />
+
+  <node if="$(arg gui)" name="joint_state_publisher" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui" />
+  <node unless="$(arg gui)" name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+  <node name="rviz" pkg="rviz" type="rviz" args="-d $(arg rvizconfig)" required="true" />
+
+</launch>

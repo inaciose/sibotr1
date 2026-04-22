@@ -1,0 +1,13 @@
+<launch>
+  <arg name="ns" default="/"/>
+  <arg name="spackage" default="sibot_gazebo"/>
+  <arg name="sfolder" default="images/panel_signals"/>
+  <arg name="mon1" default="monitor1/image1"/>
+  <arg name="mon2" default="monitor2/image2"/>
+  <node ns="$(arg ns)" pkg="sibot_gazebo" type="sidual_signal_panel_controller" name="sidual_signal_panel" output="screen">
+    <param name="source_package" value="$(arg spackage)"/>
+    <param name="source_folder" value="$(arg sfolder)"/>
+    <param name="topic_monitor1" value="$(arg mon1)"/>
+    <param name="topic_monitor2" value="$(arg mon2)"/>
+  </node>
+</launch>

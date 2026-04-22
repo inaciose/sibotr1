@@ -1,0 +1,21 @@
+<?xml version='1.0'?>
+<robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="namespace" value="$(arg namespace)" />
+
+  <joint name="${namespace}_imu_joint" type="fixed">
+    <parent link="${namespace}_chassis"/>
+    <child link="${namespace}_imu_link"/>
+    <origin xyz="0.0 0 0.068" rpy="0 0 0"/>
+  </joint>
+
+  <link name="${namespace}_imu_link">
+    <visual>
+      <geometry>
+        <box size="0.01 0.01 0.01"/>
+      </geometry>
+      <material name="imu_mat"/>
+    </visual>
+  </link>
+  
+</robot>

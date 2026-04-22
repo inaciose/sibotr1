@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:include filename="$(find multibot_description)/urdf/robot01/gazebo.diff_drive_controller.xacro" />
+    <xacro:include filename="$(find multibot_description)/urdf/robot01/gazebo.imu.xacro" />
+    <xacro:include filename="$(find multibot_description)/urdf/robot01/gazebo.camera.xacro" />
+
+    <gazebo reference="${namespace}_chassis">
+        <material>Gazebo/${botcolor}</material>
+        <bodyName>${namespace}_chassis</bodyName>
+    </gazebo>
+
+    <!--
+    <gazebo>
+        <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+        </plugin>
+    </gazebo>
+    -->
+    <!-- As of 10/7/13, setting controlPeriod to a value greater than
+    Gazebo's simulation period prevents the shock absorbers from
+    working.
+    <controlPeriod>${ctrl_period}</controlPeriod>
+    -->
+
+</robot>

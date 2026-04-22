@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<robot>
+
+  <material name="imu_mat">
+    <color rgba="0.4 0.4 0.4 1.0"/>
+  </material>
+
+  <material name="camera_mat">
+    <color rgba="0.2 0.2 0.2 1.0"/>
+  </material>
+
+</robot>

@@ -1,0 +1,28 @@
+<launch>
+  
+  <!-- Please note that this is only an example -->
+  <arg name="joy_dev" default="/dev/input/js0" />
+
+  <arg name="cmd_vel" default="input_joy/cmd_vel" />
+  <arg name="joy_config" default="joystick" />
+  <arg name="teleop_config" default="$(find sibot_tools)/config/teleop_tools/$(arg joy_config).yaml" />
+
+  <!-- joy node -->
+  <node pkg="joy" type="joy_node" name="joy_node">
+    <param name="dev" value="$(arg joy_dev)" />
+    <param name="deadzone" value="0.3" />
+    <param name="autorepeat_rate" value="20" />
+  </node>
+
+  <!-- telop node & config log -->
+  <rosparam file="$(arg teleop_config)" command="load" />
+  <node pkg="joy_teleop" type="joy_teleop.py" name="joy_teleop">
+    <remap from="cmd_vel" to="$(arg cmd_vel)" />
+  </node>
+
+  <!-- other sammple node -->
+  <group ns="torso_controller">
+    <node pkg="joy_teleop" type="incrementer_server.py" name="incrementer"/>
+  </group>
+
+</launch>

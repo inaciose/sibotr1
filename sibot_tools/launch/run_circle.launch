@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+  <node pkg="sibot_tools" type="run_circle.py" name="run_circle"  output="screen">
+  </node>
+</launch>

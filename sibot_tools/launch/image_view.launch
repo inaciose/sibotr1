@@ -1,0 +1,20 @@
+<launch>
+
+    <arg name="name" default="image_view" />
+    <arg name="autosize" default="false"/>
+    <arg name="image_transport" default="raw"/>
+    <arg name="topic" default="usb_cam"/>
+
+    <node name="$(arg name)" pkg="image_view" type="image_view" respawn="false" output="screen">
+        <param name="autosize" value="$(arg autosize)"/>
+        <param name="_image_transport" value="$(arg image_transport)"/>
+        <remap from="image" to="$(arg topic)" />
+    </node>
+
+</launch>
+
+<!--
+<launch>
+    <node pkg="rqt_image_view" type="rqt_image_view" name="image_view_debug" args="/debug_img"/>
+</launch>
+-->

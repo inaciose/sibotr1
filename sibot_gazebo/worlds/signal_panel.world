@@ -1,0 +1,125 @@
+<?xml version="1.0" ?>
+<sdf version="1.4">
+  <!-- Use a custom world for the robot to get camera angle correctly launched -->
+
+  <world name="default">
+    <!--include>
+      <uri>model://willowgarage</uri>
+    </include-->
+
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- Global light source -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    
+    <model name='semaphore_monitor'>
+      <static>1</static>
+      <pose>0.487282 -0.044776 0.113553 0.037859 0.001051 -1.57185</pose>
+      <link name='lcd1'>
+        <pose>-0.4 0 1 1.5708 0 3.1415</pose>
+        <collision name='collision1'>
+          <geometry>
+            <box>
+              <size>0.4758 0.2673 0.01</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <bounce/>
+            <friction>
+              <ode/>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+          </surface>
+        </collision>
+        <visual name='visual1'>
+          <geometry>
+            <box>
+              <size>0.4758 0.2673 0.01</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.69 0.69 0.69 1</ambient>
+            <diffuse>0.69 0.69 0.69 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+            <emissive>0 0 0 0</emissive>
+          </material>
+          <plugin name='display_video_controller1' filename='libgazebo_ros_video.so'>
+            <robotNamespace>monitor1</robotNamespace>
+            <topicName>image1</topicName>
+            <height>120</height>
+            <width>160</width>
+          </plugin>
+        </visual>
+        <velocity_decay>
+          <linear>0</linear>
+          <angular>0</angular>
+        </velocity_decay>
+        <self_collide>0</self_collide>
+        <kinematic>0</kinematic>
+        <gravity>1</gravity>
+      </link>
+      <link name='lcd2'>
+        <pose>0.4 0 1 1.5708 0 0</pose>
+        <collision name='collision2'>
+          <geometry>
+            <box>
+              <size>0.4758 0.2673 0.01</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <bounce/>
+            <friction>
+              <ode/>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+          </surface>
+        </collision>
+        <visual name='visual2'>
+          <geometry>
+            <box>
+              <size>0.4758 0.2673 0.01</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.69 0.69 0.69 1</ambient>
+            <diffuse>0.69 0.69 0.69 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+            <emissive>0 0 0 0</emissive>
+          </material>
+          <plugin name='display_video_controller2' filename='libgazebo_ros_video.so'>
+            <robotNamespace>monitor2</robotNamespace>
+            <topicName>image2</topicName>
+            <height>120</height>
+            <width>160</width>
+          </plugin>
+        </visual>
+        <velocity_decay>
+          <linear>0</linear>
+          <angular>0</angular>
+        </velocity_decay>
+        <self_collide>0</self_collide>
+        <kinematic>0</kinematic>
+        <gravity>1</gravity>
+      </link>
+    </model>
+
+    <!-- Focus camera on tall pendulum -->
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose>4.927360 -4.376610 3.740080 0.000000 0.275643 2.356190</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+  </world>
+</sdf>

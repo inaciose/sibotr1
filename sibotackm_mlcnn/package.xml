@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>sibotackm_mlcnn</name>
+  <version>0.0.1</version>
+  <description>Machine learning approach to vision and driving.</description>
+  <maintainer email="inaciose@gmail.com">Sergio</maintainer>
+
+  <license>GPLv3</license>
+  <url type="website">https://rospibot.azw.pt/sibotackm_mlcnn/</url>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>rospy</build_depend>
+  <build_export_depend>rospy</build_export_depend>
+  <exec_depend>rospy</exec_depend>
+
+  <export>
+  </export>
+</package>

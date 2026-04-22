@@ -1,0 +1,300 @@
+<?xml version="1.0" ?>
+<robot name="simple_tracked">
+  <link name="base_link">
+    <origin rpy="0 -0 0" xyz="0 0 0"/>
+    <inertial>
+      <origin rpy="1.5708 -0 0" xyz="-0.122 0 0.118"/>
+      <mass value="13.14"/>
+      <inertia ixx="0.10019" ixy="0" ixz="0" iyy="0.345043" iyz="0" izz="0.302044"/>
+    </inertial>
+    <visual>
+      <origin rpy="0 -0 0" xyz="-0.122 0 0.118"/>
+      <geometry>
+        <box size="0.50017 0.24093 0.139"/>
+      </geometry>
+    </visual>
+    <kinematic>0</kinematic>
+  </link>
+  <link name="left_track">
+    <origin rpy="0 -0 0" xyz="0 0.1985 0"/>
+    <inertial>
+      <origin rpy="0 -0 0" xyz="0 0 0.0141"/>
+      <mass value="6.06"/>
+      <inertia ixx="0.002731" ixy="0" ixz="0" iyy="0.032554" iyz="1.5e-05" izz="0.031391"/>
+    </inertial>
+    <visual>
+      <origin rpy="1.5708 -0 1.5708" xyz="0 0 0.01855"/>
+      <geometry>
+        <box size="0.09728 0.18094 0.5"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="1.5708 -0 0" xyz="0.25 0 0.01855"/>
+      <geometry>
+        <cylinder length="0.09728" radius="0.09047"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="1.5708 -0 0" xyz="-0.25 0 0.01855"/>
+      <geometry>
+        <cylinder length="0.09728" radius="0.09047"/>
+      </geometry>
+    </visual>
+    <kinematic>0</kinematic>
+  </link>
+  <joint name="left_track_j" type="fixed">
+    <child link="left_track"/>
+    <parent link="base_link"/>
+  </joint>
+  <link name="right_track">
+    <origin rpy="0 -0 0" xyz="0 -0.1985 0"/>
+    <inertial>
+      <origin rpy="0 -0 0" xyz="0 0 0.0141"/>
+      <mass value="6.06"/>
+      <inertia ixx="0.002731" ixy="0" ixz="0" iyy="0.032554" iyz="1.5e-05" izz="0.031391"/>
+    </inertial>
+    <visual>
+      <origin rpy="1.5708 -0 1.5708" xyz="0 0 0.01855"/>
+      <geometry>
+        <box size="0.09728 0.18094 0.5"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="1.5708 -0 0" xyz="0.25 0 0.01855"/>
+      <geometry>
+        <cylinder length="0.09728" radius="0.09047"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="1.5708 -0 0" xyz="-0.25 0 0.01855"/>
+      <geometry>
+        <cylinder length="0.09728" radius="0.09047"/>
+      </geometry>
+    </visual>
+    <kinematic>0</kinematic>
+  </link>
+  <joint name="right_track_j" type="fixed">
+    <child link="right_track"/>
+    <parent link="base_link"/>
+  </joint>
+  <link name="front_left_flipper">
+    <origin rpy="0 -0.5 0" xyz="0.25 0.272 0.0195"/>
+    <inertial>
+      <origin rpy="0 -0 0" xyz="0.08 0 0"/>
+      <mass value="0.75"/>
+      <inertia ixx="0.0017491" ixy="2.8512e-07" ixz="0.0018277" iyy="0.012277" iyz="-3.6288e-07" izz="0.010941"/>
+    </inertial>
+    <visual>
+      <origin rpy="1.5708 -0 0" xyz="0 -0 0"/>
+      <geometry>
+        <cylinder length="0.04981" radius="0.089"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="1.5708 -0 0" xyz="0.33 -0 0"/>
+      <geometry>
+        <cylinder length="0.04981" radius="0.029"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="0 0.184162 0" xyz="0.165 -0 0.0325"/>
+      <geometry>
+        <box size="0.33 0.04981 0.055"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="0 -0.184162 0" xyz="0.165 -0 -0.0325"/>
+      <geometry>
+        <box size="0.33 0.04981 0.055"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="0 -0.02 0" xyz="0.166 -0 0.004"/>
+      <geometry>
+        <box size="0.2 0.04981 0.07"/>
+      </geometry>
+    </visual>
+    <kinematic>0</kinematic>
+  </link>
+  <joint name="front_left_flipper_j" type="revolute">
+    <child link="front_left_flipper"/>
+    <parent link="left_track"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="0" effort="10" velocity="3"/>
+    <origin xyz="0 1 0"/>
+  </joint>
+  <link name="rear_left_flipper">
+    <origin rpy="3.14159 -0.5 3.14159" xyz="-0.25 0.272 0.0195"/>
+    <inertial>
+      <origin rpy="0 -0 0" xyz="0.08 0 0"/>
+      <mass value="0.75"/>
+      <inertia ixx="0.0017491" ixy="2.8512e-07" ixz="0.0018277" iyy="0.012277" iyz="-3.6288e-07" izz="0.010941"/>
+    </inertial>
+    <visual>
+      <origin rpy="1.5708 -0 0" xyz="0 -0 0"/>
+      <geometry>
+        <cylinder length="0.04981" radius="0.089"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="1.5708 -0 0" xyz="0.33 -0 0"/>
+      <geometry>
+        <cylinder length="0.04981" radius="0.029"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="0 0.184162 0" xyz="0.165 -0 0.0325"/>
+      <geometry>
+        <box size="0.33 0.04981 0.055"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="0 -0.184162 0" xyz="0.165 -0 -0.0325"/>
+      <geometry>
+        <box size="0.33 0.04981 0.055"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="0 -0.02 0" xyz="0.166 -0 0.004"/>
+      <geometry>
+        <box size="0.2 0.04981 0.07"/>
+      </geometry>
+    </visual>
+    <kinematic>0</kinematic>
+  </link>
+  <joint name="rear_left_flipper_j" type="revolute">
+    <child link="rear_left_flipper"/>
+    <parent link="left_track"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="0" effort="10" velocity="3"/>
+    <origin xyz="0 1 0"/>
+  </joint>
+  <link name="front_right_flipper">
+    <origin rpy="3.14159 0.5 3.14159" xyz="0.25 -0.272 0.0195"/>
+    <inertial>
+      <origin rpy="0 -0 0" xyz="-0.08 0 0"/>
+      <mass value="0.75"/>
+      <inertia ixx="0.0017491" ixy="2.8512e-07" ixz="0.0018277" iyy="0.012277" iyz="-3.6288e-07" izz="0.010941"/>
+    </inertial>
+    <visual>
+      <origin rpy="1.5708 -0 0" xyz="0 0 0"/>
+      <geometry>
+        <cylinder length="0.04981" radius="0.089"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="1.5708 -0 0" xyz="-0.33 0 0"/>
+      <geometry>
+        <cylinder length="0.04981" radius="0.029"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="0 0.184162 -3.14159" xyz="-0.165 0 0.0325"/>
+      <geometry>
+        <box size="0.33 0.04981 0.055"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="0 -0.184162 -3.14159" xyz="-0.165 0 -0.0325"/>
+      <geometry>
+        <box size="0.33 0.04981 0.055"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="-0 -0.02 -3.14159" xyz="-0.166 0 0.004"/>
+      <geometry>
+        <box size="0.2 0.04981 0.07"/>
+      </geometry>
+    </visual>
+    <kinematic>0</kinematic>
+  </link>
+  <joint name="front_right_flipper_j" type="revolute">
+    <child link="front_right_flipper"/>
+    <parent link="right_track"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="0" effort="10" velocity="3"/>
+    <origin xyz="0 1 0"/>
+  </joint>
+  <link name="rear_right_flipper">
+    <origin rpy="0 0.5 0" xyz="-0.25 -0.272 0.0195"/>
+    <inertial>
+      <origin rpy="0 -0 0" xyz="-0.08 0 0"/>
+      <mass value="0.75"/>
+      <inertia ixx="0.0017491" ixy="2.8512e-07" ixz="0.0018277" iyy="0.012277" iyz="-3.6288e-07" izz="0.010941"/>
+    </inertial>
+    <visual>
+      <origin rpy="1.5708 -0 0" xyz="0 0 0"/>
+      <geometry>
+        <cylinder length="0.04981" radius="0.089"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="1.5708 -0 0" xyz="-0.33 0 0"/>
+      <geometry>
+        <cylinder length="0.04981" radius="0.029"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="0 0.184162 -3.14159" xyz="-0.165 0 0.0325"/>
+      <geometry>
+        <box size="0.33 0.04981 0.055"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="0 -0.184162 -3.14159" xyz="-0.165 0 -0.0325"/>
+      <geometry>
+        <box size="0.33 0.04981 0.055"/>
+      </geometry>
+    </visual>
+    <visual>
+      <origin rpy="-0 -0.02 -3.14159" xyz="-0.166 0 0.004"/>
+      <geometry>
+        <box size="0.2 0.04981 0.07"/>
+      </geometry>
+    </visual>
+    <kinematic>0</kinematic>
+  </link>
+  <joint name="rear_right_flipper_j" type="revolute">
+    <child link="rear_right_flipper"/>
+    <parent link="right_track"/>
+    <limit lower="0" upper="0" effort="10" velocity="3"/>
+    <limit lower="0" upper="0"/>
+    <origin xyz="0 1 0"/>
+  </joint>
+
+
+    <gazebo>
+        <plugin filename="libSimpleTrackedVehiclePlugin.so" name="simple_tracked_vehicle">
+            <body>base_link</body>
+            <left_track>left_track</left_track>
+            <right_track>right_track</right_track>
+            <left_flipper>front_left_flipper</left_flipper>
+            <left_flipper>rear_left_flipper</left_flipper>
+            <right_flipper>front_right_flipper</right_flipper>
+            <right_flipper>rear_right_flipper</right_flipper>
+            <track_mu>2</track_mu>
+            <track_mu2>0.5</track_mu2>
+
+            <commandTopic>cmd_vel</commandTopic>
+            <odometryTopic>odom</odometryTopic>
+            <odometryFrame>odom</odometryFrame>
+
+        </plugin>
+    </gazebo>
+
+    <gazebo>
+        <gui>
+            <plugin name="keyboard" filename="libKeyboardGUIPlugin.so"/>
+        </gui>
+    </gazebo>
+    
+    <gazebo>
+            <plugin filename="libKeysToCmdVelPlugin.so" name="keyboard_control">
+                <publish_as_twist>true</publish_as_twist>
+                <cmd_vel_topic>~/$(arg namespace)/cmd_vel_twist</cmd_vel_topic>
+            </plugin>
+    </gazebo>
+
+
+
+</robot>

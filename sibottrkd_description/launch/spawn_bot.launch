@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+
+  <!-- robot config -->
+  <arg name="ns" default="bot1" />
+  <arg name="model" default="robot01" />
+  <arg name="botcolor" default="Green"/>
+
+  <!-- robot pose linear -->
+  <arg name="x" default="0.0"/>
+  <arg name="y" default="0.0"/>
+  <arg name="z" default="0.1"/>
+
+  <!-- robot pose angular -->
+  <arg name="roll" default="0.0"/>
+  <arg name="pitch" default="0.0"/>
+  <arg name="yaw" default="0.0"/>
+
+  <group ns="$(arg ns)">
+
+    <param name="tf_prefix" value="$(arg ns)" />
+
+    <rosparam file="$(find sibottrkd_description)/config/$(arg model).control.yaml" command="load" ns="$(arg ns)" />
+
+    <param name="/$(arg ns)/robot_description" command="$(find xacro)/xacro $(find sibottrkd_description)/urdf/$(arg model).urdf.xacro namespace:=$(arg ns) botcolor:=$(arg botcolor)"/>
+  
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen" >
+      <param name="publish_frequency" type="double" value="50.0" />
+    </node>
+
+    <node pkg="tf"
+          type="static_transform_publisher"
+          name="link_broadcaster"
+          args="0 0 0 0 0 0 $(arg ns)/$(arg ns)_base_link $(arg ns)_base_link 100" />
+
+    <node pkg="tf"
+          type="static_transform_publisher"
+          name="odom_broadcaster"
+          args="0 0 0 0 0 0 map $(arg ns)/$(arg ns)_odom 100" />
+
+    <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" ></node>
+    
+    <!-- Run a python script to the send a service call to gazebo_ros to spawn a URDF robot -->
+    <node name="bot_spawn" pkg="gazebo_ros" type="spawn_model" output="screen"
+    args="-urdf -param robot_description -model $(arg ns) -robot_namespace $(arg ns)
+          -x $(arg x) -y $(arg y) -z $(arg z)
+          -R $(arg roll) -P $(arg pitch) -Y $(arg yaw)" />
+
+    <!-- -gazebo_namespace /$(arg ns)/gazebo -->
+
+    </group>
+
+</launch>

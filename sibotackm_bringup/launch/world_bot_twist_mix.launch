@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<launch>
+
+  <arg name="ns" default="ackermann_vehicle"/>
+  <arg name="cmd_timeout" default="0.5"/>
+  <arg name="model" default="robot02"/>
+  <arg name="botname" default="ackermann_vehicle"/>
+
+  <!-- robot pose -->
+  <arg name="x" default="0.0"/>
+  <arg name="y" default="0.0"/>
+  <arg name="z" default="0.1"/>
+  <arg name="roll" default="0.0"/>
+  <arg name="pitch" default="0.0"/>
+  <arg name="yaw" default="0.0"/>
+
+  <!-- robot steering -->
+  <arg name="vel_topic" default="/vel_cmd"/>
+  <arg name="angle_topic" default="/angle_cmd"/>
+  <arg name="ackermann_cmd_topic" default="/ackermann_vehicle/ackermann_cmd"/>
+  <arg name="wheelbase" default="0.335"/>
+  <arg name="frame_id" default="odom"/>
+  <arg name="message_type" default="ackermann_drive_stamped"/>
+
+  <!-- gazebo & world config -->
+  <arg name="world" default="arena1"/>
+  <arg name="paused" default="false"/>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="gui" default="true"/>
+  <arg name="headless" default="false"/>
+  <arg name="debug" default="false"/>
+
+  <group ns="$(arg ns)">
+    <!-- create the world -->
+    <include file="$(find sibotackm_gazebo)/launch/world.launch">
+    <arg name="world" default="$(arg world)"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="headless" value="$(arg headless)"/>
+    <arg name="debug" value="$(arg debug)"/>
+    </include>
+  </group>
+
+   <!-- spawn robot -->
+  <include file="$(find sibotackm_gazebo)/launch/spawn_bot.launch">
+    <arg name="ns" default="$(arg ns)"/>
+    <arg name="cmd_timeout" default="$(arg cmd_timeout)"/>
+    <arg name="model" default="$(arg model)"/>
+    <arg name="botname" default="$(arg botname)"/>
+
+    <!-- robot pose -->
+    <arg name="x" default="$(arg x)"/>
+    <arg name="y" default="$(arg y)"/>
+    <arg name="z" default="$(arg z)"/>
+    <arg name="roll" default="$(arg roll)"/>
+    <arg name="pitch" default="$(arg pitch)"/>
+    <arg name="yaw" default="$(arg yaw)"/>
+  </include>
+
+  <!-- robot steering -->
+  <include file="$(find sibot_tools)/launch/linang_to_ackermann.launch">
+    <arg name="vel_topic" value="$(arg vel_topic)"/>
+    <arg name="angle_topic" value="$(arg angle_topic)"/>
+    <arg name="ackermann_cmd_topic" value="$(arg ackermann_cmd_topic)"/>
+    <arg name="wheelbase" value="$(arg wheelbase)"/>
+    <arg name="frame_id" value="$(arg frame_id)"/>
+    <arg name="message_type" value="$(arg message_type)"/>
+  </include>
+
+</launch>

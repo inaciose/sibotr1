@@ -1,0 +1,20 @@
+image_width: 680
+image_height: 480
+camera_name: camera
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [564.1794158410564, 0, 339.585354927923, 0, 563.8954010066177, 240.8593643042658, 0, 0, 1]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [0.001593932351222154, -0.004430239769797794, 0.0002036043769375994, -3.141393111217492e-06, 0]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1, 0, 0, 0, 1, 0, 0, 0, 1]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [563.3603515625, 0, 339.0834959243657, 0, 0, 562.8028564453125, 240.4209712073207, 0, 0, 0, 1, 0]

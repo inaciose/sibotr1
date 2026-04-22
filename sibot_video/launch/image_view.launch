@@ -1,0 +1,10 @@
+<launch>
+
+    <arg name="name" default="image_view" />
+    <arg name="topic" default="/camera/image_raw" />
+
+    <node name="$(arg name)" pkg="image_view" type="image_view" respawn="false" output="screen">
+        <remap from="image" to="$(arg topic)" />
+    </node>
+
+</launch>

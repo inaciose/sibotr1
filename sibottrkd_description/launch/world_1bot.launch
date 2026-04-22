@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+
+  <!-- robot config -->
+  <arg name="ns" default="bot1" />
+  <arg name="model" default="robot01" />
+  <arg name="botcolor" default="Green"/>
+  
+  <!-- robot pose linear -->
+  <arg name="x" default="0.0"/>
+  <arg name="y" default="0.0"/>
+  <arg name="z" default="0.1"/>
+  
+  <!-- robot pose angular -->
+  <arg name="roll" default="0.0"/>
+  <arg name="pitch" default="0.0"/>
+  <arg name="yaw" default="0.0"/>
+
+  <!-- gazebo & world config -->
+  <arg name="world" default="stairs"/> <!---->
+  <arg name="paused" default="false"/>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="gui" default="true"/>
+  <arg name="headless" default="false"/>
+  <arg name="debug" default="false"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find sibottrkd_description)/worlds/$(arg world).world"/>
+    <arg name="paused" value="$(arg paused)"/>
+    <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="headless" value="$(arg headless)"/>
+    <arg name="debug" value="$(arg debug)"/>
+  </include>
+
+  <include file="$(find sibottrkd_description)/launch/spawn_bot.launch">
+    <!-- robot config -->
+    <arg name="ns" value="$(arg ns)" />
+    <arg name="model" value="$(arg model)" />
+    <arg name="botcolor" value="$(arg botcolor)"/>
+    <!-- robot pose linear -->
+    <arg name="x" value="$(arg x)"/>
+    <arg name="y" value="$(arg y)"/>
+    <arg name="z" value="$(arg z)"/>
+    <!-- robot pose angular -->
+    <arg name="roll" value="$(arg roll)"/>
+    <arg name="pitch" value="$(arg pitch)"/>
+    <arg name="yaw" value="$(arg yaw)"/>
+  </include>
+  
+  <!-- run rviz with config file -->
+  <arg name="rviz" default="false"/>
+  <arg name="rvizconfig" default="$(find sibottrkd_description)/urdf.rviz" />
+  <node if="$(arg rviz)" name="rviz" pkg="rviz" type="rviz" args="-d $(arg rvizconfig)" required="true" />
+  
+  
+</launch>

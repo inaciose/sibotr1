@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package>
+
+  <name>sibotdiff_description</name>
+  <version>0.0.0</version>
+  <description>The sirobotdiff_description package</description>
+
+  <maintainer email="inaciose@gmail.com">Sergio</maintainer>
+  <license>BSD</license>
+  <url type="website">http://rospibot.azw.pt/sibotdiff_description</url>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <export>
+  </export>
+
+</package>

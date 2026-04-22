@@ -1,0 +1,20 @@
+image_width: 640
+image_height: 480
+camera_name: vx800_camera
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [682.7339388231446, 0, 350.2423062112985, 0, 685.0091845549854, 234.6985500845457, 0, 0, 1]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [-0.02496886926128953, 0.07930822220599683, -0.003910806144872592, -0.004521345730832268, 0]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1, 0, 0, 0, 1, 0, 0, 0, 1]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [684.7103271484375, 0, 347.0226591393148, 0, 0, 687.8898315429688, 232.6193526576935, 0, 0, 0, 1, 0]
